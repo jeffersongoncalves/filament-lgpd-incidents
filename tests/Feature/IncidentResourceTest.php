@@ -54,7 +54,7 @@ it('walks an incident through assessment, notifications and closing', function (
     Livewire::test(ViewIncident::class, ['record' => $incident->getKey()])
         ->assertActionHidden('close')
         ->callAction('assess', ['risk' => 'relevant', 'measures' => 'Sensitive data exposed.'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     Livewire::test(ViewIncident::class, ['record' => $incident->getKey()])
         ->callAction('notifyAnpd', ['protocol' => 'ANPD-42', 'at' => '2026-11-16 09:00:00']);
